@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecipeGen AI</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#fff8f3;
+color:#333;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:#ff6b35;
+color:white;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+header h2{
+font-size:30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:25px;
+font-weight:bold;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:70px 8%;
+flex-wrap:wrap;
+}
+
+.left{
+flex:1;
+}
+
+.left h1{
+font-size:55px;
+color:#ff6b35;
+}
+
+.left p{
+margin:20px 0;
+font-size:18px;
+line-height:30px;
+}
+
+.search{
+display:flex;
+margin-top:20px;
+}
+
+.search input{
+flex:1;
+padding:15px;
+font-size:16px;
+border:2px solid #ff6b35;
+border-radius:8px 0 0 8px;
+outline:none;
+}
+
+.search button{
+padding:15px 30px;
+background:#ff6b35;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:0 8px 8px 0;
+}
+
+.right{
+flex:1;
+text-align:center;
+}
+
+.right img{
+width:90%;
+border-radius:20px;
+}
+
+.section{
+padding:60px 8%;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:35px;
+font-size:36px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card h3{
+padding:15px;
+}
+
+.card p{
+padding:0 15px 15px;
+color:#666;
+}
+
+.ai{
+padding:60px 8%;
+}
+
+.chat{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.chat input{
+width:100%;
+padding:15px;
+margin-top:20px;
+font-size:16px;
+}
+
+.chat button{
+margin-top:15px;
+padding:12px 30px;
+background:#28a745;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.answer{
+margin-top:20px;
+background:#f1fff4;
+padding:15px;
+border-left:5px solid green;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:50px;
+}
+
+@media(max-width:900px){
+
+.hero{
+flex-direction:column;
+}
+
+.left h1{
+font-size:40px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "9c0c91157dae4ecca7c39a3ae2b088ba_5956b287-140e-4591-bce2-90c9a1da57a5",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/9c0c91157dae4ecca7c39a3ae2b088ba:5956b287-140e-4591-bce2-90c9a1da57a5::",
+    chatOptions: {
+        agentId: "717b73b0-e7c6-454f-a248-5ca1bedf3fcd", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+
+<header>
+
+<h2>🍳 RecipeGen AI</h2>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#">Recipes</a>
+
+<a href="#">Upload</a>
+
+<a href="#">Nutrition</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="left">
+
+<h1>Cook Smarter With AI</h1>
+
+<p>
+
+Upload recipe documents, ask questions,
+
+generate personalized recipes,
+
+nutrition facts and shopping lists.
+
+</p>
+
+<div class="search">
+
+<input id="search" placeholder="Search recipe...">
+
+<button onclick="generate()">Generate</button>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900">
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Popular Recipes</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700">
+
+<h3>Italian Pizza</h3>
+
+<p>Ready in 25 minutes.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700">
+
+<h3>Healthy Salad</h3>
+
+<p>Protein rich & fresh.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700">
+
+<h3>Paneer Curry</h3>
+
+<p>Authentic Indian recipe.</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700">
+
+<h3>Chocolate Cake</h3>
+
+<p>Delicious dessert.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="ai">
+
+<h2 style="text-align:center;">🤖 Ask RecipeGen AI</h2>
+
+<div class="chat">
+
+<input id="question"
+
+placeholder="Example: Sugar free chocolate cake">
+
+<button onclick="askAI()">
+
+Ask AI
+
+</button>
+
+<div class="answer"
+
+id="answer">
+
+AI response appears here.
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+RecipeGen AI © 2026
+
+Built using IBM Langflow + IBM Granite
+
+</footer>
+
+<script>
+
+function generate(){
+
+document.getElementById("question").value=
+
+document.getElementById("search").value;
+
+askAI();
+
+}
+
+function askAI(){
+
+let q=
+
+document.getElementById("question").value.toLowerCase();
+
+let ans="";
+
+if(q.includes("cake")){
+
+ans="<b>Sugar Free Chocolate Cake</b><br><br>Use almond flour, cocoa powder and stevia instead of sugar.<br><br>Calories: 210<br>Protein: 9g<br><br>Shopping List:<br>✔ Almond Flour<br>✔ Cocoa Powder<br>✔ Eggs";
+
+}
+
+else if(q.includes("salad")){
+
+ans="<b>Healthy Salad</b><br><br>Mix lettuce, cucumber, tomato, avocado and olive oil.<br><br>Calories:150<br>Protein:5g";
+
+}
+
+else if(q.includes("paneer")){
+
+ans="<b>Paneer Curry</b><br><br>Cook onions, tomatoes and spices before adding paneer cubes.<br><br>Calories:320";
+
+}
+
+else{
+
+ans="<b>AI Recommendation</b><br><br>I found a personalized recipe based on your request. Upload recipe PDFs for more accurate RAG-based answers.";
+
+}
+
+document.getElementById("answer").innerHTML=ans;
+
+}
+
+</script>
+
+</body>
+</html>
